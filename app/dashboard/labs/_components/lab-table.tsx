@@ -1,7 +1,7 @@
 "use client";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import { Edit, Trash} from "lucide-react";
+import { Edit, Trash } from "lucide-react";
 
 interface LabTableProps {
   data: any[];
@@ -32,11 +32,19 @@ export function LabTable({ data, loading, page, limit, onEdit, onConfirmDelete }
             data.map((item, idx) => (
               <TableRow key={item.id} className="hover:bg-indigo-50/30 transition-colors">
                 <TableCell className="text-center font-mono text-gray-500 text-xs">{(page - 1) * limit + idx + 1}</TableCell>
+                
                 <TableCell>
-                   <div className="flex items-center gap-3">
-                      <span className="font-semibold text-gray-800 text-sm">{item.nama}</span>
+                   {/* MODIFIKASI DISINI: ID dibuat seperti pangkat (superscript) */}
+                   <div className="flex items-start gap-1">
+                      <span className="font-semibold text-gray-800 text-sm relative top-[1px]">
+                        {item.nama}
+                      </span>
+                      <sup className="text-[10px] font-mono text-indigo-400 font-medium select-none">
+                        #{item.id}
+                      </sup>
                    </div>
                 </TableCell>
+                
                 <TableCell>
                   <div className="flex justify-center gap-1">
                     <Button variant="ghost" size="icon" className="h-8 w-8 text-indigo-600 hover:bg-indigo-50" onClick={() => onEdit(item)}>

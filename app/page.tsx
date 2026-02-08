@@ -25,8 +25,10 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
+  CardFooter
 } from "@/components/ui/card";
 import { toast } from "sonner";
+import Link from "next/link";
 
 const loginSchema = z.object({
   username: z.string().min(1, "Username harus diisi."),
@@ -186,6 +188,14 @@ export default function LoginPage() {
               </form>
             </Form>
           </CardContent>
+          <CardFooter className="flex justify-center border-t pt-4 mt-4 md:mt-6">
+            <p className="text-sm text-muted-foreground">
+              Belum punya akun?{" "}
+              <Link href="/register" className="text-primary font-semibold hover:underline">
+                Daftar Siswa
+              </Link>
+            </p>
+          </CardFooter>
         </Card>
       </div>
     </div>
