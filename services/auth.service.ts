@@ -5,6 +5,12 @@ type LoginPayload = {
   password: string;
 };
 
+type RegisterPayload = {
+  username: string;
+  password: string;
+  kelasId?: number | null;
+};
+
 type ChangePasswordPayload = {
   oldPassword: string;
   newPassword: string;
@@ -13,19 +19,21 @@ type ChangePasswordPayload = {
 
 const login = async (loginPayload: LoginPayload) => {
   const res = await api.post("/Auth/login", loginPayload);
+  return res.data;
+};
 
+const register = async (payload: RegisterPayload) => {
+  const res = await api.post("/Auth/register", payload);
   return res.data;
 };
 
 const getProfile = async () => {
   const res = await api.get("/Auth/profile");
-
   return res.data;
 };
 
 const changePassword = async (changePasswordPayload: ChangePasswordPayload) => {
   const res = await api.post("/Auth/change-password", changePasswordPayload);
-
   return res.data;
 };
 
@@ -36,12 +44,12 @@ const updateProfile = async (payload: { username: string }) => {
 
 const getRoles = async () => {
   const res = await api.get("/Auth/roles");
-
   return res.data;
 };
 
 export const authService = {
   login,
+  register,
   getProfile,
   changePassword,
   updateProfile,
