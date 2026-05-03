@@ -29,6 +29,8 @@ import {
 } from "@/components/ui/card";
 import { toast } from "sonner";
 import Link from "next/link";
+// Import komponen ContactAdmin yang baru dibuat
+import { ContactAdmin } from "@/components/contact/ContactAdmin";
 
 const loginSchema = z.object({
   username: z.string().min(1, "Username harus diisi."),
@@ -100,14 +102,17 @@ export default function LoginPage() {
   }, []);
 
   return (
-    <div className="min-h-screen w-full h-screen flex flex-col md:flex-row">
+    <div className="relative min-h-screen w-full h-screen flex flex-col md:flex-row overflow-hidden">
+      {/* Tambahkan komponen kontak admin di sini agar mengambang di atas semua elemen */}
+      <ContactAdmin />
+
       {/* LEFT SIDE (Hidden on Mobile) */}
       <div className="hidden md:flex w-1/2 items-center justify-center bg-[#0f2540]">
         <BrandingSection />
       </div>
 
       {/* RIGHT SIDE (FORM) */}
-      <div className="flex w-full md:w-1/2 items-center justify-center h-full bg-slate-50 px-4 py-8">
+      <div className="flex w-full md:w-1/2 items-center justify-center h-full bg-slate-50 px-4 py-8 relative">
         <Card className="w-full max-w-md py-0 md:py-8 shadow-md">
           <div className="md:hidden">
             <BrandingSection insideCard />
